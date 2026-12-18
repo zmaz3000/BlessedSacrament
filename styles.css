@@ -101,7 +101,6 @@ a:hover {
   font-weight: 600;
   color: var(--burgundy-900);
   line-height: 1.05;
-  overflow: hidden;
 }
 
 .brand-mark {
@@ -113,24 +112,12 @@ a:hover {
   overflow: hidden;
   border: 0;
   background: transparent;
-  animation: brandIconEnter 900ms cubic-bezier(0.17, 0.84, 0.44, 1) both;
-  position: relative;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
 }
 
 .brand-mark img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  pointer-events: none;
-  background: radial-gradient(circle at center, transparent 62%, rgba(255, 255, 255, 0.96) 100%);
 }
 
 .brand-wordmark {
@@ -142,10 +129,6 @@ a:hover {
   font-family: "EB Garamond", "Times New Roman", serif;
   font-size: 1.25rem;
   letter-spacing: 0.01em;
-  opacity: 0;
-  transform: translateY(12px) scale(0.985);
-  filter: blur(8px);
-  animation: brandTitleReveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
 }
 
 .brand-subtitle {
@@ -153,26 +136,6 @@ a:hover {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #7b6a5f;
-  opacity: 0;
-  transform: translateY(12px);
-  filter: blur(6px);
-  animation: brandSubtitleReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) 320ms forwards;
-}
-
-.brand-title,
-.brand-subtitle {
-  position: relative;
-}
-
-.brand-title::after,
-.brand-subtitle::after {
-  content: "";
-  position: absolute;
-  inset: -2px -8px;
-  background: linear-gradient(100deg, transparent 20%, rgba(193, 210, 255, 0.68) 50%, transparent 80%);
-  transform: translateX(-115%);
-  pointer-events: none;
-  animation: brandSweep 900ms ease-out 420ms forwards;
 }
 
 .nav-links {
@@ -518,22 +481,45 @@ a:hover {
   object-position: center 45%;
 }
 
-.event-cards {
+.cards-equal {
   align-items: stretch;
 }
 
-.event-cards .feature {
+.cards-equal .feature,
+.cards-equal .card {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.event-cards .feature .placeholder-img {
+.cards-equal .feature .placeholder-img,
+.cards-equal .card .placeholder-img {
   aspect-ratio: 4 / 3;
 }
 
-.event-cards .feature p:last-child {
-  flex-grow: 1;
+.feature-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.feature-spotlight .placeholder-img {
+  width: calc(100% + 1.35rem);
+  max-width: none;
+  margin: -1.35rem 0 -1.35rem -1.35rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px 0 0 12px;
+  object-position: center 30%;
+}
+
+.feature-spotlight .btn {
+  margin-top: 0.5rem;
+}
+
+.stack-gap {
+  margin-top: 1rem;
 }
 
 .section .grid-2 > .placeholder-img,
@@ -683,61 +669,6 @@ a:hover {
   }
 }
 
-@keyframes brandIconEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.7) rotate(-8deg);
-    filter: blur(5px);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(0) scale(1.06) rotate(0deg);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes brandTitleReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-    filter: blur(8px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(0) scale(1.01);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes brandSubtitleReveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes brandSweep {
-  to {
-    transform: translateX(115%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -754,19 +685,6 @@ a:hover {
     opacity: 1;
     transform: none;
   }
-
-  .brand-mark,
-  .brand-title,
-  .brand-subtitle {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-
-  .brand-title::after,
-  .brand-subtitle::after {
-    display: none;
-  }
 }
 
 @media (max-width: 900px) {
@@ -777,6 +695,16 @@ a:hover {
   .grid-2,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .feature-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-spotlight .placeholder-img {
+    width: calc(100% + 2.7rem);
+    margin: -1.35rem -1.35rem 1rem;
+    border-radius: 12px 12px 0 0;
   }
 
   .menu-toggle {
