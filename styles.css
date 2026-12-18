@@ -493,8 +493,8 @@ a:hover {
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 360px;
-  object-fit: contain;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   object-position: center;
   background: #f5efe6;
   border-radius: 12px;
@@ -502,14 +502,23 @@ a:hover {
   margin-bottom: 0.8rem;
 }
 
+/* Edge-to-edge media at the top of cards fills the frame without looking inset/small */
 .feature .placeholder-img,
 .card .placeholder-img {
-  max-height: 280px;
+  width: calc(100% + 2.7rem);
+  max-width: none;
+  margin: -1.35rem -1.35rem 1rem;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  object-position: center 25%;
 }
 
 .section .grid-2 > .placeholder-img,
 .bulletin-page-img {
-  max-height: 420px;
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  object-position: center;
 }
 
 .bulletin-page-box,
