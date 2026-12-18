@@ -514,6 +514,28 @@ a:hover {
   object-position: center 25%;
 }
 
+.img-focus-mid {
+  object-position: center 45%;
+}
+
+.event-cards {
+  align-items: stretch;
+}
+
+.event-cards .feature {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.event-cards .feature .placeholder-img {
+  aspect-ratio: 4 / 3;
+}
+
+.event-cards .feature p:last-child {
+  flex-grow: 1;
+}
+
 .section .grid-2 > .placeholder-img,
 .bulletin-page-img {
   aspect-ratio: 4 / 5;
