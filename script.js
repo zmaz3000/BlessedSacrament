@@ -46,6 +46,22 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+document.querySelectorAll('.contact-form[action^="mailto:"]').forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const subject = String(data.get("subject") || "Parish website inquiry").trim();
+    const body = Array.from(data.entries())
+      .filter(([key]) => key !== "subject")
+      .map(([key, value]) => `${key}: ${String(value).trim()}`)
+      .join("\n");
+
+    const email = (form.getAttribute("action") || "").replace(/^mailto:/i, "").trim();
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+});
+
 if (siteNav) {
   const toggleNavShadow = () => {
     siteNav.classList.toggle("nav-scrolled", window.scrollY > 8);
